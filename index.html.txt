@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Will You Be My Valentine? 💖</title>
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+  }
+
+  .card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+    text-align: center;
+    width: 340px;
+    position: relative;
+  }
+
+  h1 {
+    color: #ff4d6d;
+    margin-bottom: 10px;
+  }
+
+  p {
+    margin-bottom: 25px;
+  }
+
+  button {
+    font-size: 18px;
+    padding: 12px 24px;
+    border-radius: 14px;
+    border: none;
+    cursor: pointer;
+  }
+
+  #yes {
+    background: #ff4d6d;
+    color: white;
+  }
+
+  #no {
+    background: #e0e0e0;
+    position: absolute;
+  }
+
+  #message {
+    display: none;
+    font-size: 22px;
+    color: #ff4d6d;
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h1 id="title">Will You Be My Valentine? 💘</h1>
+  <p>Every day with you feels special…<br>so I had to ask properly 💕</p>
+
+  <button id="yes">Yes 💖</button>
+  <button id="no">No 🙈</button>
+
+  <div id="message">YAY!! 💕 I knew it 😘</div>
+</div>
+
+<script>
+  // Get name from URL
+  const params = new URLSearchParams(window.location.search);
+  const name = params.get("name");
+
+  if (name) {
+    document.getElementById("title").innerText =
+      `${decodeURIComponent(name)}, will you be my Valentine? 💘`;
+  }
+
+  const noBtn = document.getElementById("no");
+  const yesBtn = document.getElementById("yes");
+  const message = document.getElementById("message");
+
+  let dodgeLevel = 40;
+
+  noBtn.addEventListener("mouseover", () => {
+    dodgeLevel += 25; // gets harder every time
+    const x = Math.random() * dodgeLevel - dodgeLevel / 2;
+    const y = Math.random() * dodgeLevel - dodgeLevel / 2;
+    noBtn.style.transform = `translate(${x}px, ${y}px)`;
+  });
+
+  yesBtn.addEventListener("click", () => {
+    message.style.display = "block";
+    yesBtn.style.display = "none";
+    noBtn.style.display = "none";
+  });
+</script>
+
+</body>
+</html>
